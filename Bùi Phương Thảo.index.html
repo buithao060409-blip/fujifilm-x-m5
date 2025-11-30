@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bùi Phương Thảo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin:0;
+    font-family:"Roboto", sans-serif;
+    background:white;
+    color:#333333;
+    line-height:1.8;
+}
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:white;
+    border-bottom:1px solid #4A4A4A; 
+}
+.logo {
+    font-size:24px;
+    font-weight:900;
+    color:#FFC300; 
+    cursor:pointer;
+}
+nav a {
+    margin:0 12px;
+    text-decoration:none;
+    color:#333333;
+    font-size:16px;
+}
+.hero {
+    text-align:center;
+    padding:60px 20px;
+}
+.hero h1 {
+    font-size:42px;
+    font-weight:900;
+    color:#4A4A4A; 
+}
+.category-section {
+    padding:40px;
+}
+.category-title {
+    font-size:30px;
+    margin-bottom:25px;
+    color:#4A4A4A; 
+}
+.categories {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+.box {
+    width:260px;
+    padding:20px;
+    background:#F5F5F5; 
+    border-radius:10px;
+    border:1px solid #D3D3D3; 
+    cursor:pointer;
+    transition:0.3s;
+}
+.box:hover {
+    background:#D3D3D3;
+}
+.box h3 {
+    font-size:20px;
+    margin-bottom:10px;
+    color:#111111; 
+    font-weight:500;
+}
+.device-name {
+    color:#111111; 
+    font-weight:700;
+}
+.page { 
+    display:none; 
+    padding:40px; 
+}
+.page h1 { 
+    color:#4A4A4A; 
+}
+.sub-item {
+    background:#F5F5F5;
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #D3D3D3; 
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.sub-item:hover {
+    background:#D3D3D3; 
+}
+.back-btn {
+    padding:10px 20px;
+    background:#FFC300; 
+    color:#333333;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:20px;
+    font-weight:700;
+    transition:0.3s;
+}
+.back-btn:hover {
+    background:#4A4A4A; 
+    color:white;
+}
+.content-box {
+    background:#E8F6FF; 
+    padding:25px;
+    border-radius:10px;
+    border:1px solid #4A4A4A; 
+}
+
+
+.section-title {
+    font-size: 24px;
+    color: #4A4A4A;
+    margin-top: 30px;
+    border-bottom: 2px solid #FFC300; 
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.subsection-title {
+    font-size: 18px;
+    color: #111111;
+    font-weight: 500;
+    margin-top: 20px;
+}
+.content-text {
+    margin-bottom: 15px;
+    padding-left: 10px;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+.content-box ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+.content-box ul li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+.content-box ul li::before {
+    content: "•";
+    color: #FFC300; 
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+</style>
+</head>
+
+<body>
+
+<div id="homePage" class="page" style="display:block;">
+    <header>
+        <div class="logo" onclick="goHome()">FUJIFILM X-M5</div>
+        <nav>
+            <a>Bùi Phương Thảo</a>
+            <a>11A3 Toán</a>
+            <a>2024–2027</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>HƯỚNG DẪN CHI TIẾT VỀ MÁY ẢNH FUJIFILM X-M5</h1>
+        <p>Tài liệu hướng dẫn sử dụng từ dành cho người mới và nâng cao.</p>
+    </section>
+
+    <section class="category-section">
+        <h2 class="category-title">Các Phần Hướng Dẫn Chính</h2>
+        <div class="categories">
+
+            <div class="box" onclick="openPage('camPart1Index')">
+                <h3 class="device-name">Phần 1: Làm Quen Cơ Bản</h3>
+                <p>Giới thiệu tổng quan, nút bấm và chuẩn bị trước khi chụp.</p>
+            </div>
+
+            <div class="box" onclick="openPage('camPart2Index')">
+                <h3 class="device-name">Phần 2: Kỹ Thuật Chụp Ảnh</h3>
+                <p>Chế độ chụp, cân bằng sáng, lấy nét và đo sáng.</p>
+            </div>
+
+            <div class="box" onclick="openPage('camPart3Index')">
+                <h3 class="device-name">Phần 3: Quản Lý & Bảo Trì</h3>
+                <p>Xem, chỉnh sửa ảnh cơ bản và các thủ thuật vệ sinh máy.</p>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<div id="camPart1Index" class="page">
+    <button class="back-btn" onclick="goHome()">← Quay lại Trang Chủ</button>
+    <h1>Phần 1: Làm quen với Fujifilm X-M5</h1>
+
+    <div class="sub-item" onclick="openPage('camPart1_1')">1.1 Giới thiệu tổng quan về X-M5</div>
+    <div class="sub-item" onclick="openPage('camPart1_2')">1.2 Các nút bấm và chức năng cơ bản</div>
+    <div class="sub-item" onclick="openPage('camPart1_3')">1.3 Chuẩn bị trước khi chụp</div>
+</div>
+
+<div id="camPart1_1" class="page">
+    <button class="back-btn" onclick="openPage('camPart1Index')">← Quay lại Mục Lục Phần 1</button>
+    <h1>1.1 Giới thiệu tổng quan về X-M5</h1>
+    <img src="https://fujifilmshop.vn/wp-content/uploads/2024/09/camera-fujifilm-x-m5-24.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <i>Máy ảnh Fujifilm X-M5 là dòng mirrorless cảm biến APS-C với thiết kế retro nhỏ gọn, dễ cầm. Máy phù hợp cho cả người mới và nhiếp ảnh gia chuyên nghiệp.</i>
+    
+    <div class="content-box">
+
+        <h3 class="subsection-title">Kiểu dáng và thiết kế</h3>
+        <ul>
+            <li>Thân máy nhẹ, báng cầm vừa tay, các nút bấm bố trí trực quan giúp thao tác nhanh.</li>
+        </ul>
+        
+        <h3 class="subsection-title">Các bộ phận chính</h3>
+        <ul>
+            <li>Kính ngắm điện tử (EVF): Độ phân giải cao giúp xem trước ảnh chính xác.</li>
+            <li>Màn hình LCD: Cảm ứng, có thể lật, xoay để chụp selfie hoặc góc thấp.</li>
+            <li>Cổng kết nối: USB-C, HDMI, mic, headphone.</li>
+        </ul>
+        
+        <h3 class="subsection-title">Ưu điểm nổi bật</h3>
+        <ul>
+            <li>Cảm biến 26MP X-Trans CMOS 4.</li>
+            <li>Quay video 4K 60fps.</li>
+            <li>Film Simulation đa dạng.</li>
+            <li>Ổn định hình ảnh, hỗ trợ chụp liên tiếp nhanh.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart1_2" class="page">
+    <button class="back-btn" onclick="openPage('camPart1Index')">← Quay lại Mục Lục Phần 1</button>
+    <h1>1.2 Các nút bấm và chức năng cơ bản</h1>
+<img src="https://cdn.vjshop.vn/tin-tuc/danh-gia-fujifilm-x-m5/danh-gia-fujifilm-xm5-2.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <i> Hiểu các nút bấm và chức năng giúp bạn làm quen nhanh với máy. </i>
+    <div class="content-box">
+
+        
+        <h3 class="subsection-title">Nút cơ bản và truy cập nhanh</h3>
+        <ul>
+            <li>Nút cơ bản: Bật/tắt, nút chụp, nút quay video, phím Fn tùy chỉnh.</li>
+            <li>Menu nhanh: Nút Q Menu, bánh xe điều chỉnh để thay ISO, cân bằng trắng, chế độ lấy nét.</li>
+        </ul>
+
+        <h3 class="subsection-title">Hiểu các ký hiệu trên màn hình</h3>
+        <ul>
+            <li>EV: Exposure Value (giá trị phơi sáng).</li>
+            <li>AF mode: Chế độ lấy nét.</li>
+            <li>WB: White Balance (cân bằng trắng).</li>
+            <li>Histogram: kiểm tra phân bố sáng – tối.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart1_3" class="page">
+    <button class="back-btn" onclick="openPage('camPart1Index')">← Quay lại Mục Lục Phần 1</button>
+    <h1>1.3 Chuẩn bị trước khi chụp</h1>
+<img src="https://fujifilmshop.vn/wp-content/uploads/2024/09/camera-fujifilm-x-m5-35.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <i>Trước khi bấm máy, hãy chuẩn bị kỹ để tránh lỗi cơ bản.</i>
+    <div class="content-box">
+        <ul>
+            <li>Lắp pin và thẻ nhớ đúng cách, kiểm tra dung lượng thẻ và pin còn đủ.</li>
+            <li>Gắn ống kính và kiểm tra các vòng điều chỉnh: focus, khẩu độ.</li>
+            <li>Khởi động máy và cập nhật firmware mới nhất để tối ưu hiệu năng.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart2Index" class="page">
+    <button class="back-btn" onclick="goHome()">← Quay lại Trang Chủ</button>
+    <h1>Phần 2: Kỹ thuật chụp ảnh và cài đặt</h1>
+
+    <div class="sub-item" onclick="openPage('camPart2_1')">2.1 Chế độ chụp và thiết lập cơ bản</div>
+    <div class="sub-item" onclick="openPage('camPart2_2')">2.2 Lấy nét và đo sáng</div>
+    <div class="sub-item" onclick="openPage('camPart2_3')">2.3 Thủ thuật nâng cao</div>
+</div>
+
+<div id="camPart2_1" class="page">
+    <button class="back-btn" onclick="openPage('camPart2Index')">← Quay lại Mục Lục Phần 2</button>
+    <h1>2.1 Chế độ chụp và thiết lập cơ bản</h1>
+    <img src="https://cdn.vjshop.vn/tin-tuc/huong-dan-kien-thuc-nhiep-anh-co-ban-cho-nguoi-moi/huong-dan-nhiep-anh-co-ban-cho-nguoi-moi-11.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <h3 class="subsection-title">Chế độ P, A, S, M (Bộ ba Phơi sáng)</h3>
+        <ul>
+            <li>P (Program): Máy tự chọn tốc độ và khẩu độ, phù hợp người mới.</li>
+            <li>A (Aperture Priority): Bạn chọn khẩu độ, máy chọn tốc độ.</li>
+            <li>S (Shutter Priority): Bạn chọn tốc độ, máy chọn khẩu độ.</li>
+            <li>M (Manual): Bạn tự chọn tất cả, kiểm soát hoàn toàn sáng – tối.</li>
+        </ul>
+        
+        <h3 class="subsection-title">Film Simulation (Mô phỏng phim)</h3>
+        <ul>
+            <li>Classic Chrome: Màu trầm, tương phản vừa phải.</li>
+            <li>Velvia: Màu rực rỡ, độ bão hòa cao (dùng cho phong cảnh).</li>
+            <li>Provia: Màu trung tính, phù hợp đa mục đích.</li>
+        </ul>
+        
+        <h3 class="subsection-title">ISO, tốc độ màn trập, khẩu độ</h3>
+        <p class="content-text">Hướng dẫn cơ bản cân bằng sáng, tránh ảnh bị cháy sáng hoặc thiếu sáng.</p>
+    </div>
+</div>
+
+<div id="camPart2_2" class="page">
+    <button class="back-btn" onclick="openPage('camPart2Index')">← Quay lại Mục Lục Phần 2</button>
+    <h1>2.2 Lấy nét và đo sáng</h1>
+     <img src="https://cdn.vjshop.vn/tin-tuc/nhung-dieu-ban-can-biet-ve-tinh-nang-lay-net-tu-dong-cua-may-anh/che-do-lay-net-3-3.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <h3 class="subsection-title">Lấy nét tự động (AF)</h3>
+        <ul>
+            <li>AF-S: Lấy nét tĩnh (Single), nhấn nửa nút chụp.</li>
+            <li>AF-C: Lấy nét liên tục (Continuous), theo dõi chủ thể chuyển động.</li>
+        </ul>
+        
+        <h3 class="subsection-title">Lấy nét thủ công (MF) và Vùng lấy nét</h3>
+        <ul>
+            <li>MF: Xoay vòng focus trên ống kính, dùng focus peaking hỗ trợ.</li>
+            <li>Chọn vùng: Single point (1 điểm), Zone (vùng), Wide/Tracking (theo chủ thể).</li>
+        </ul>
+
+        <h3 class="subsection-title">Đo sáng</h3>
+        <ul>
+            <li>Average (Multi): Đo trung bình toàn khung hình.</li>
+            <li>Center-weighted: Tập trung vào trọng tâm trung tâm.</li>
+            <li>Spot: Tính riêng điểm được chọn.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart2_3" class="page">
+    <button class="back-btn" onclick="openPage('camPart2Index')">← Quay lại Mục Lục Phần 2</button>
+    <h1>2.3 Thủ thuật nâng cao</h1>
+    <img src="https://preview.redd.it/has-anybody-printed-a-fujifilm-panoramic-captured-using-the-v0-e438is3vim8a1.jpg?width=1080&crop=smart&auto=webp&s=87c666dd8dc8b1a02148cb864c5b1f2714432d23" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <ul>
+            <li>Bracketing & Exposure Compensation: Chụp nhiều tấm với độ sáng khác nhau để ghép HDR.</li>
+            <li>Burst Mode: Chụp liên tiếp, rất hữu ích với thể thao hoặc động vật.</li>
+        </ul>
+        
+        <h3 class="subsection-title">Chế độ đặc biệt</h3>
+        <ul>
+            <li>Panorama: Chụp cảnh rộng.</li>
+            <li>Multiple Exposure: Chồng ảnh nghệ thuật.</li>
+            <li>Macro: Chụp cận cảnh chi tiết nhỏ.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart3Index" class="page">
+    <button class="back-btn" onclick="goHome()">← Quay lại Trang Chủ</button>
+    <h1>Phần 3: Quản lý ảnh và bảo trì máy</h1>
+
+    <div class="sub-item" onclick="openPage('camPart3_1')">3.1 Xem và quản lý ảnh</div>
+    <div class="sub-item" onclick="openPage('camPart3_2')">3.2 Chỉnh sửa cơ bản trên máy</div>
+    <div class="sub-item" onclick="openPage('camPart3_3')">3.3 Bảo trì và lưu trữ máy</div>
+</div>
+
+<div id="camPart3_1" class="page">
+    <button class="back-btn" onclick="openPage('camPart3Index')">← Quay lại Mục Lục Phần 3</button>
+    <h1>3.1 Xem và quản lý ảnh</h1>
+    <img src="https://fujifilmshop.vn/wp-content/uploads/2025/02/Huong-Dan-Chi-Tiet-Chuyen-Anh-Tu-May-Anh-Fujifilm-Sang-Smartphone-Bang-Ung-Dung-XApp-8-1536x1024.jpg.webp" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <ul>
+            <li>Duyệt ảnh trực tiếp trên LCD hoặc EVF.</li>
+            <li>Sắp xếp ảnh theo album hoặc tag để dễ tìm.</li>
+            <li>Kết nối với điện thoại/máy tính qua Wi-Fi/Bluetooth, dùng ứng dụng Fujifilm Camera Remote để chuyển ảnh nhanh.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart3_2" class="page">
+    <button class="back-btn" onclick="openPage('camPart3Index')">← Quay lại Mục Lục Phần 3</button>
+    <h1>3.2 Chỉnh sửa cơ bản trên máy</h1>
+    <img src="https://fujifilmshop.vn/wp-content/uploads/2024/09/Kodachrome-64-3.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <ul>
+            <li>Cắt & xoay ảnh: Trực tiếp trên màn hình LCD.</li>
+            <li>Áp filter Film Simulation để xem trước ảnh với các preset khác nhau.</li>
+            <li>Điều chỉnh cơ bản: độ sáng, tương phản, bão hòa. Lưu dưới dạng JPEG hoặc RAW.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="camPart3_3" class="page">
+    <button class="back-btn" onclick="openPage('camPart3Index')">← Quay lại Mục Lục Phần 3</button>
+    <h1>3.3 Bảo trì và lưu trữ máy</h1>
+    <img src="https://suamayanhsaigon.vn/wp-content/uploads/2022/01/ve-sinh-may-anh-fujifilm.jpg" style="max-width:100%; height:auto; display:block; margin: 15px auto; border-radius: 8px;"> <br>
+    <div class="content-box">
+        <ul>
+            <li>Vệ sinh: Ống kính, cảm biến, thân máy bằng chổi, khăn mềm, dụng cụ chuyên dụng.</li>
+            <li>Lưu trữ: Nơi khô ráo, tránh bụi, nhiệt độ cao và ẩm ướt (nên có hộp chống ẩm).</li>
+            <li>Kiểm tra định kỳ: Pin, thẻ nhớ và sao lưu ảnh quan trọng.</li>
+        </ul>
+    </div>
+</div>
+
+
+<script>
+function openPage(id){
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    window.scrollTo(0,0);
+}
+function goHome(){
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    document.getElementById('homePage').style.display = 'block';
+    window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
